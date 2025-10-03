@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HTML Server Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav a:hover, .nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        .card-icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+        
+        .metric {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 15px 0;
+            background: linear-gradient(45deg, #fff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .metric-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            height: 8px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ecdc4, #44a08d);
+            border-radius: 10px;
+            animation: progressAnim 2s ease-out;
+        }
+        
+        @keyframes progressAnim {
+            from { width: 0%; }
+        }
+        
+        .chart-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .chart-title {
+            color: white;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .mini-chart {
+            display: flex;
+            align-items: end;
+            height: 100px;
+            gap: 5px;
+            margin: 20px 0;
+        }
+        
+        .bar {
+            background: linear-gradient(to top, #4ecdc4, #44a08d);
+            border-radius: 3px 3px 0 0;
+            min-width: 8px;
+            animation: barGrow 1.5s ease-out;
+        }
+        
+        @keyframes barGrow {
+            from { height: 0; }
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .data-table th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            color: white;
+        }
+        
+        .data-table td {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .status-success { background: #28a745; color: white; }
+        .status-warning { background: #ffc107; color: black; }
+        .status-error { background: #dc3545; color: white; }
+        
+        .floating-action {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .floating-action:hover {
+            transform: scale(1.1) rotate(180deg);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .loading-animation {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">📊 HTML Server Dashboard</div>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="#" class="active">Dashboard</a>
+                <a href="exemplo1.html">Exemplo 1</a>
+                <a href="exemplo2.html">Exemplo 2</a>
+                <a href="galeria.html">Galeria</a>
+            </nav>
+        </header>
+        
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">👥</span>
+                    Usuários Ativos
+                </div>
+                <div class="metric">1,247</div>
+                <div class="metric-label">+12% este mês</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">📈</span>
+                    Vendas Hoje
+                </div>
+                <div class="metric">R$ 43.2k</div>
+                <div class="metric-label">Meta: R$ 50k</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 86%;"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">📋</span>
+                    Projetos
+                </div>
+                <div class="metric">28</div>
+                <div class="metric-label">5 finalizados hoje</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 64%;"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">⚡</span>
+                    Performance
+                </div>
+                <div class="metric">94%</div>
+                <div class="metric-label">Sistema funcionando</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 94%;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-title">📊 Estatísticas Semanais</div>
+            <div class="mini-chart">
+                <div class="bar" style="height: 60%;"></div>
+                <div class="bar" style="height: 80%;"></div>
+                <div class="bar" style="height: 45%;"></div>
+                <div class="bar" style="height: 90%;"></div>
+                <div class="bar" style="height: 75%;"></div>
+                <div class="bar" style="height: 95%;"></div>
+                <div class="bar" style="height: 100%;"></div>
+                <div class="bar" style="height: 70%;"></div>
+                <div class="bar" style="height: 85%;"></div>
+                <div class="bar" style="height: 65%;"></div>
+                <div class="bar" style="height: 92%;"></div>
+                <div class="bar" style="height: 78%;"></div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-title">📋 Atividades Recentes</div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Usuário</th>
+                        <th>Ação</th>
+                        <th>Status</th>
+                        <th>Horário</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>João Silva</td>
+                        <td>Upload de arquivo</td>
+                        <td><span class="status-badge status-success">Sucesso</span></td>
+                        <td>14:32</td>
+                    </tr>
+                    <tr>
+                        <td>Maria Santos</td>
+                        <td>Criação de projeto</td>
+                        <td><span class="status-badge status-success">Sucesso</span></td>
+                        <td>14:28</td>
+                    </tr>
+                    <tr>
+                        <td>Pedro Costa</td>
+                        <td>Login na plataforma</td>
+                        <td><span class="status-badge status-warning">Pendente</span></td>
+                        <td>14:25</td>
+                    </tr>
+                    <tr>
+                        <td>Ana Oliveira</td>
+                        <td>Atualização de dados</td>
+                        <td><span class="status-badge status-success">Sucesso</span></td>
+                        <td>14:20</td>
+                    </tr>
+                    <tr>
+                        <td>Carlos Lima</td>
+                        <td>Tentativa de acesso</td>
+                        <td><span class="status-badge status-error">Falhou</span></td>
+                        <td>14:15</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-title">🎯 Demonstração HTML Server v2.0.0</div>
+            <p style="color: rgba(255,255,255,0.9); line-height: 1.6; margin-bottom: 20px;">
+                Este dashboard demonstra as capacidades do HTML Server para servir aplicações web modernas com:
+            </p>
+            <ul style="color: rgba(255,255,255,0.8); line-height: 1.8; margin-left: 20px;">
+                <li>✨ CSS Avançado com gradientes e animações</li>
+                <li>📱 Design totalmente responsivo</li>
+                <li>🎨 Efeitos visuais modernos (backdrop-filter, shadows)</li>
+                <li>📊 Componentes de dashboard interativos</li>
+                <li>🔥 Animações CSS smooth</li>
+                <li>📋 Tabelas e métricas dinâmicas</li>
+                <li>🎯 Interface profissional</li>
+            </ul>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="index.html" class="back-link">← Voltar ao Índice</a>
+        </div>
+    </div>
+    
+    <button class="floating-action" onclick="location.reload()" title="Recarregar Dashboard">
+        🔄
+    </button>
+    
+    <script>
+        // Simula carregamento de dados
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📊 HTML Server Dashboard carregado com sucesso!');
+            
+            // Anima as métricas
+            const metrics = document.querySelectorAll('.metric');
+            metrics.forEach((metric, index) => {
+                setTimeout(() => {
+                    metric.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        metric.style.transform = 'scale(1)';
+                    }, 200);
+                }, index * 100);
+            });
+            
+            // Adiciona funcionalidade aos cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-5px)';
+                    }, 100);
+                });
+            });
+        });
+        
+        // Função para simular atualização de dados
+        function updateDashboard() {
+            console.log('🔄 Atualizando dados do dashboard...');
+            // Aqui seria feita a chamada para API real
+        }
+        
+        // Atualiza a cada 30 segundos (simulado)
+        // setInterval(updateDashboard, 30000);
+    </script>
+</body>
+</html>

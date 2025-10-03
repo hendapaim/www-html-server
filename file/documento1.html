@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documento 1 - Pasta File</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid #4ecdc4;
+        }
+        .back-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+        .back-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.4);
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .info-card h3 {
+            color: #4ecdc4;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Documento 1</h1>
+        <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px;">
+            Este arquivo está localizado na pasta <strong>"file"</strong>
+        </p>
+        
+        <div class="highlight-box">
+            <h2>🎯 Funcionalidade Especial</h2>
+            <p>O servidor HTML agora identifica automaticamente arquivos HTML que estão na pasta "file" e os organiza de forma separada no índice principal.</p>
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📁 Localização</h3>
+                <p>Pasta: /file/</p>
+            </div>
+            <div class="info-card">
+                <h3>🔍 Detecção</h3>
+                <p>Automática</p>
+            </div>
+            <div class="info-card">
+                <h3>🎨 Estilo</h3>
+                <p>Responsivo</p>
+            </div>
+        </div>
+        
+        <div class="highlight-box">
+            <h3>✨ Características:</h3>
+            <ul style="line-height: 1.8;">
+                <li>✅ Identificação automática de arquivos na pasta "file"</li>
+                <li>✅ Separação visual no índice principal</li>
+                <li>✅ Links funcionais para navegação</li>
+                <li>✅ Interface moderna e responsiva</li>
+                <li>✅ Suporte a múltiplos arquivos HTML</li>
+            </ul>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="../index.html" class="back-link">← Voltar ao Índice Principal</a>
+        </div>
+    </div>
+</body>
+</html>

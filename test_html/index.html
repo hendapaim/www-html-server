@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquivos HTML - Índice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+        }
+        .file-list {
+            list-style: none;
+            padding: 0;
+        }
+        .file-item {
+            margin: 10px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        .file-item.file-folder {
+            border-left-color: #28a745;
+            background-color: #f0f8f0;
+        }
+        .file-item a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: 500;
+            font-size: 16px;
+        }
+        .file-item.file-folder a {
+            color: #28a745;
+        }
+        .file-item a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        .file-item.file-folder a:hover {
+            color: #1e7e34;
+        }
+        .file-count {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .no-files {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 20px;
+        }
+        .folder-icon {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 Arquivos HTML Disponíveis</h1>
+        <p class="file-count">Encontrados 3 arquivo(s) HTML</p>
+        <div class="section">
+            <h2 class="section-title">📂 Pasta Principal</h2>
+            <ul class="file-list">
+                <li class="file-item"><a href="exemplo1.html">exemplo1.html</a></li>
+                <li class="file-item"><a href="exemplo2.html">exemplo2.html</a></li>
+                <li class="file-item"><a href="galeria.html">galeria.html</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

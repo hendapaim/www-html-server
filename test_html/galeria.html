@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Imagens</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #0f3460;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: linear-gradient(145deg, #16213e, #0f3460);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card h3 {
+            color: #e94560;
+            margin: 0 0 10px 0;
+            font-size: 1.3em;
+        }
+        
+        .card p {
+            color: #bbb;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(233, 69, 96, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #e94560;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #bbb;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .navigation {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #e94560, #0f3460);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .nav-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ Galeria de Projetos</h1>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number">12</span>
+                <div class="stat-label">Projetos Concluídos</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">5</span>
+                <div class="stat-label">Em Andamento</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">98%</span>
+                <div class="stat-label">Taxa de Sucesso</div>
+            </div>
+        </div>
+        
+        <div class="gallery">
+            <div class="card">
+                <div class="card-image">🌐</div>
+                <div class="card-content">
+                    <h3>Site Responsivo</h3>
+                    <p>Desenvolvimento de um site moderno e responsivo utilizando HTML5, CSS3 e JavaScript. Interface otimizada para todos os dispositivos.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-image">📱</div>
+                <div class="card-content">
+                    <h3>App Mobile</h3>
+                    <p>Aplicativo nativo para iOS e Android com interface intuitiva e funcionalidades avançadas para gestão de tarefas.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-image">🎨</div>
+                <div class="card-content">
+                    <h3>Design System</h3>
+                    <p>Sistema de design completo com componentes reutilizáveis, guia de estilo e documentação detalhada.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-image">⚡</div>
+                <div class="card-content">
+                    <h3>API REST</h3>
+                    <p>API robusta e escalável desenvolvida com Node.js, incluindo autenticação, validação e documentação.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-image">📊</div>
+                <div class="card-content">
+                    <h3>Dashboard Analytics</h3>
+                    <p>Painel de controle com gráficos interativos e relatórios em tempo real para análise de dados empresariais.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-image">🔧</div>
+                <div class="card-content">
+                    <h3>Ferramenta CLI</h3>
+                    <p>Utilitário de linha de comando para automatizar tarefas repetitivas e aumentar a produtividade da equipe.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <a href="index.html" class="nav-button">← Voltar ao Índice</a>
+        </div>
+    </div>
+</body>
+</html>

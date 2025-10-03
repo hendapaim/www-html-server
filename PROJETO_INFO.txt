@@ -1,0 +1,51 @@
+=====================================
+🌐 HTML SERVER PROJECT - ESTRUTURA
+=====================================
+
+📁 PASTA DO PROJETO: html-server-project/
+
+📋 ESTRUTURA DE ARQUIVOS:
+├── 📄 html_server.py       - Script principal do servidor Python
+├── 📄 html_server.bat      - Script batch para Windows
+├── 📄 README.md           - Documentação completa do projeto
+├── 📄 PROJETO_INFO.txt    - Este arquivo (informações da estrutura)
+├── 📁 test_html/          - Pasta com exemplos HTML
+│   ├── exemplo1.html      - Página simples de exemplo
+│   ├── exemplo2.html      - Página com tabela e formulário
+│   └── galeria.html       - Página tipo galeria/portfólio
+└── 📁 file/               - Pasta especial detectada automaticamente
+    ├── documento1.html    - Exemplo de documento na pasta "file"
+    └── relatorio.html     - Exemplo de relatório na pasta "file"
+
+🚀 COMO USAR:
+1. Abra o terminal na pasta do projeto
+2. Execute: python html_server.py test_html
+3. Acesse no navegador: http://localhost:8000
+
+💡 FUNCIONALIDADES:
+- Detecção automática de arquivos HTML na pasta principal
+- Detecção automática da pasta "file" e seus arquivos HTML
+- Criação de índice navegável com seções separadas
+- Interface responsiva moderna com cores diferenciadas
+- Abertura automática no navegador
+- Configuração flexível de porta e pasta
+
+🔧 COMANDOS PRINCIPAIS:
+python html_server.py                    # Pasta atual, porta 8000
+python html_server.py test_html          # Pasta específica, porta 8000  
+python html_server.py test_html 8080     # Pasta e porta específicas
+html_server.bat test_html                # Usando script batch (Windows)
+
+📊 ESTATÍSTICAS:
+- Arquivos Python: 1 (html_server.py)
+- Arquivos Batch: 2 (html_server.bat, setup.bat)
+- Arquivos de teste: 1 (test_detection.py)
+- Arquivos HTML pasta test_html: 3
+- Arquivos HTML pasta file: 2  
+- Arquivos de documentação: 3 (README.md, PROJETO_INFO.txt)
+- Total de arquivos: 13
+
+🎯 PROJETO CRIADO EM: 03/10/2025
+📍 LOCALIZAÇÃO: C:\Users\Henda\Documents\html-server-project\
+
+=====================================

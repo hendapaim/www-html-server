@@ -1,0 +1,99 @@
+HTML Server - Controle de Versões
+===================================
+
+VERSÃO ATUAL: 2.0.0
+DATA: 03/10/2025
+STATUS: Versão Final - Produção
+
+===================================
+CHANGELOG
+===================================
+
+v2.0.0 (03/10/2025) - VERSÃO FINAL
+-----------------------------------
+🚀 NOVAS FUNCIONALIDADES:
++ Detecção automática da pasta especial "file"
++ Interface com seções organizadas (Pasta Principal + Pasta "file")
++ Cores diferenciadas para cada seção (azul/verde)
++ Contador individual de arquivos por seção
++ Melhor tratamento de erros e validações
++ Documentação completa com type hints
++ Scripts de demonstração e testes
++ Suporte aprimorado a diferentes tipos de arquivo HTML (.html, .htm)
++ Interface responsiva otimizada
++ Logs detalhados durante execução
+
+🔧 MELHORIAS TÉCNICAS:
++ Código refatorado com constantes centralizadas
++ Função de detecção de arquivos otimizada
++ Tratamento robusto de permissões e erros
++ Validação de diretórios e caminhos
++ Melhor organização do código fonte
++ Comentários e docstrings completas
+
+📚 DOCUMENTAÇÃO:
++ README.md completo e atualizado
++ Manual do usuário detalhado
++ Exemplos de uso práticos
++ Scripts de demonstração (demo.py, test_detection.py)
++ Arquivo de informações do projeto (PROJETO_INFO.txt)
+
+🎨 INTERFACE:
++ Índice HTML com design moderno
++ Seções visuais separadas
++ Ícones e emojis para melhor UX
++ Estilo responsivo para mobile
++ Links de navegação intuitivos
+
+v1.0.0 (03/10/2025) - VERSÃO INICIAL
+------------------------------------
+🚀 FUNCIONALIDADES BÁSICAS:
++ Servidor HTTP simples para arquivos HTML
++ Detecção automática de arquivos .html na pasta principal
++ Geração automática de índice navegável
++ Interface web responsiva
++ Abertura automática no navegador
++ Configuração flexível de porta e diretório
++ Suporte multiplataforma (Windows, Linux, macOS)
++ Scripts batch para Windows
+
+📋 ARQUIVOS PRINCIPAIS:
++ html_server.py - Script principal
++ html_server.bat - Launcher Windows
++ README.md - Documentação básica
++ Exemplos HTML na pasta test_html/
+
+===================================
+COMPATIBILIDADE
+===================================
+
+Python: 3.6+
+Plataformas: Windows, Linux, macOS
+Navegadores: Todos os navegadores modernos
+Arquivos suportados: .html, .htm
+
+===================================
+PRÓXIMAS VERSÕES (ROADMAP)
+===================================
+
+v2.1.0 (Planejada):
+- Suporte a templates customizáveis
+- Configuração via arquivo config.json
+- Modo watch (recarga automática)
+- Suporte a CSS/JS externos
+
+v2.2.0 (Planejada):
+- Interface de administração web
+- Logs avançados
+- Métricas de acesso
+- Suporte a múltiplas pastas especiais
+
+===================================
+CRÉDITOS
+===================================
+
+Projeto: HTML Server
+Versão: 2.0.0
+Desenvolvido em: Python 3.x
+Licença: Open Source
+Data de Release: 03/10/2025
