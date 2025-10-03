@@ -1,10 +1,10 @@
-# 🌐 HTML Server v2.0.0 - Servidor HTTP Simples
+# 🌐 WWW HTML Server v0.1 - Servidor HTTP Simples Offline
 
 **Servidor HTTP local profissional para desenvolvimento e visualização de arquivos HTML**
 
-Este projeto oferece um servidor HTTP simples e poderoso, desenvolvido em Python, que detecta automaticamente arquivos HTML na pasta principal e na subpasta especial "file", gerando um índice navegável com interface moderna e responsiva.
+Este projeto oferece um servidor HTTP simples e poderoso, desenvolvido em Python, que detecta automaticamente arquivos HTML na pasta principal e na subpasta especial "<b>file</b>", gerando um índice navegável com interface moderna e responsiva.
 
-**✨ Versão 2.0.0 - Release Final**  
+**✨ Versão 0.1 - Release Final**  
 **📅 03/10/2025**
 
 ## 📁 Arquivos Criados
